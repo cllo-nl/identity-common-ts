@@ -62,6 +62,7 @@ export type {
   WRPRCCWTHeader,
   WRPRCJWTHeader,
   WRPRCPayload,
+  WRPRCPayloadInput,
 } from './types'
 // Validators
 export type { ValidationError, ValidationResult, WRPRCValidationCode } from './validator'
