@@ -481,6 +481,24 @@ describe('Factory Functions', () => {
       expect(payload.jti).toBe(jti_uuid)
     })
   })
+
+  describe('createWRPRCPayload', () => {
+    it('should default iat to the current time when not provided', () => {
+      const { iat: _omitted, ...withoutIat } = validLegalPersonPayload
+      const before = Math.floor(Date.now() / 1000)
+
+      const payload = createWRPRCPayload(withoutIat)
+
+      expect(payload.iat).toBeGreaterThanOrEqual(before)
+      expect(payload.iat).toBeLessThanOrEqual(Math.floor(Date.now() / 1000))
+    })
+
+    it('should preserve an explicitly provided iat', () => {
+      const payload = createWRPRCPayload({ ...validLegalPersonPayload, iat: 1683000000 })
+
+      expect(payload.iat).toBe(1683000000)
+    })
+  })
 })
 
 // ============================================================================

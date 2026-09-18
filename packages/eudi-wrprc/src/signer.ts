@@ -8,7 +8,7 @@
 
 import { pemToDer } from '@owf/crypto'
 import { base64urlEncode, decodeJwt, nowInSeconds } from '@owf/identity-common'
-import type { SignedWRPRC, SignOptions, WRPRCJWTHeader, WRPRCPayload } from './types'
+import type { SignedWRPRC, SignOptions, WRPRCJWTHeader, WRPRCPayload, WRPRCPayloadInput } from './types'
 import { assertValidWRPRCPayload } from './validator'
 import { WRPRCException } from './wrprc-exception'
 
@@ -120,11 +120,13 @@ export function parseWRPRC(jws: string): { header: unknown; payload: unknown; si
 /**
  * Create a WRPRC with automatic timestamp
  *
- * @param payload - Partial payload (iat will be set automatically if not provided)
+ * @param payload - Payload (iat will be set to the current time if not provided)
  * @returns Complete payload with timestamp
  */
-export function createWRPRCPayload(payload: WRPRCPayload): WRPRCPayload {
-  assertValidWRPRCPayload(payload)
+export function createWRPRCPayload(payload: WRPRCPayloadInput): WRPRCPayload {
+  const complete = { ...payload, iat: payload.iat ?? nowInSeconds() }
 
-  return payload
+  assertValidWRPRCPayload(complete)
+
+  return complete
 }

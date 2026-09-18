@@ -66,6 +66,9 @@ export type Act = z.infer<typeof ActSchema>
 /** WRPRC Payload */
 export type WRPRCPayload = z.infer<typeof WRPRCPayloadSchema>
 
+/** WRPRC Payload with an optional `iat`, defaulted to the current time on creation */
+export type WRPRCPayloadInput = Omit<WRPRCPayload, 'iat'> & { iat?: number }
+
 /** Legal person subject payload */
 export type LegalPersonSubject = z.infer<typeof LegalPersonSubjectSchema>
 
